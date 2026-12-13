@@ -23,7 +23,22 @@ async function main(){
     await page.waitForFunction(()=>document.querySelector('#progress').textContent.includes('第 2 句'))
     await page.waitForFunction(()=>document.querySelector('#bubble').textContent.includes('晒太阳'))
     await page.waitForFunction(()=>document.querySelector('#status').textContent==='说完啦')
+    await page.click('button[data-style=glass]')
+    await page.locator('#bubbleFont').evaluate(e=>{e.value=22;e.dispatchEvent(new Event('input'))})
+    await page.locator('#bubble').scrollIntoViewIfNeeded()
+    const box=await page.locator('#bubble').boundingBox()
+    const x=box.x+box.width/2,y=box.y+box.height/2
+    await page.mouse.move(x,y)
+    await page.mouse.down()
+    await page.mouse.move(x+45,y+38)
+    await page.mouse.up()
+    await page.locator('#track button').nth(1).click()
+    await page.click('button[data-style=cream]')
     await page.click('#add')
+    const lines=await page.evaluate(()=>JSON.parse(localStorage.bubbleLines).lines)
+    assert.notEqual(lines[0].y,lines[1].y)
+    for(const key of ['style','font','x','y'])assert.equal(lines[2][key],lines[0][key])
+    assert.equal(lines[2].voice,lines[1].voice)
     assert.equal(await count(),3)
     await page.fill('#dialogue','这是第三句。\n下一行自动换泡！')
     await page.click('[data-voice=cranky]')
@@ -46,6 +61,20 @@ async function main(){
     await page.waitForFunction(()=>document.querySelector('#bubble').textContent.length>1)
     await page.click('#play')
     assert.equal(await page.textContent('#play'),'▶ 播放全部')
+    await page.evaluate(()=>{
+      window.BubbleMovie={
+        begin(w,h,bg){window.bgLength=bg.length;window.parts=[]},
+        page(info,pcm){window.parts.push({...JSON.parse(info),samples:atob(pcm).length/2})},
+        finish(){window.movieStatus('ok','test',100)}
+      }
+    })
+    await page.click('#export')
+    await page.waitForFunction(()=>document.querySelector('#exportTitle').textContent==='视频已保存')
+    const {parts,bgLength}=await page.evaluate(()=>({parts:window.parts,bgLength:window.bgLength}))
+    assert.ok(bgLength>1000)
+    assert.ok(parts.every(p=>p.samples>0 && p.marks.length>0))
+    assert.equal(parts.map(p=>p.content).join(''),'你好，今天也要开心呀！这是第三句。下一行自动换泡！好呀，一起去晒太阳吧～')
+    await page.click('#exportCancel')
     await page.click('#removePhoto')
     assert.deepEqual(errors,[])
     console.log('Offline dialogue, voice controls, transitions, playback, undo, photo and persistence passed.')

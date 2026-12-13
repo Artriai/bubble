@@ -51,8 +51,15 @@ textarea{font-size:15px;height:66px;line-height:1.45;resize:none;padding:10px 13
 #undo{color:#95540b}#undo[hidden]{display:none}#progress{font-size:11px;color:#805823;font-variant-numeric:tabular-nums}
 #styles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.style-btn{padding:6px 0}.mini{width:25px;height:17px}
 @media(max-width:355px){.tools button{padding:5px 7px}main{padding-inline:10px}.photo-note{font-size:10px}.hint{font-size:10px}}
+#export{border-radius:14px;padding:11px 15px;background:#ffd658;color:var(--ink);font-size:13px;font-weight:700}
+#exportBox{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#241c3066;padding:24px}
+#exportBox[hidden]{display:none}
+#exportBox>div{width:min(100%,320px);padding:25px;border-radius:24px;text-align:center;background:#fffdf9;box-shadow:0 15px 50px #27192930}
+#exportBox p{font-size:13px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+#exportBox progress{width:100%;accent-color:#e6ab25}
+#exportBox button{background:#ffe28d;padding:11px 26px;border-radius:12px;font-weight:650}
 </style></head><body><main>
-<header><div class="brand"><svg class="logo" viewBox="10 10 88 88" aria-hidden="true"><path d="M23 51C23 21 85 21 85 51Q85 74 55 74L37 82V71Q23 65 23 51Z" fill="#fffbed" stroke="#39263b" stroke-width="4" stroke-linejoin="round"/><path d="M41 46v4m26-4v4M48 54q6 10 12 0" fill="none" stroke="#39263b" stroke-width="5" stroke-linecap="round"/></svg><div><h1>啵啵</h1><div class="sub">让照片开口说话</div></div></div><div class="mark">BUBBLE TALK</div></header>
+<header><div class="brand"><svg class="logo" viewBox="10 10 88 88" aria-hidden="true"><path d="M23 51C23 21 85 21 85 51Q85 74 55 74L37 82V71Q23 65 23 51Z" fill="#fffbed" stroke="#39263b" stroke-width="4" stroke-linejoin="round"/><path d="M41 46v4m26-4v4M48 54q6 10 12 0" fill="none" stroke="#39263b" stroke-width="5" stroke-linecap="round"/></svg><div><h1>啵啵</h1><div class="sub">让照片开口说话</div></div></div><button type="button" id="export">导出 MP4</button></header>
 <section class="stage" id="stage" aria-label="气泡预览"><img class="stage-photo" id="stagePhoto" alt="" hidden><span class="stage-label">拖动气泡调整位置</span><div class="bubble" id="bubble" data-style="puff"></div><span class="stage-status" id="status">准备好啦</span></section>
 <div class="photo-toolbar"><button type="button" class="photo-btn" id="choosePhoto">＋ 添加图片</button><button type="button" class="photo-btn" id="removePhoto" disabled>移除图片</button><span class="photo-note" id="photoNote">从相册选择一张照片</span><input type="file" id="photoInput" accept="image/*" hidden></div><div class="photo-tools" id="photoTools"><div class="range-row"><label for="bubbleFont" style="margin:0;font-size:12px;font-weight:400">气泡字号</label><input type="range" id="bubbleFont" min="10" max="28" value="16"><output id="fontVal">16</output></div></div>
 
@@ -70,5 +77,9 @@ textarea{font-size:15px;height:66px;line-height:1.45;resize:none;padding:10px 13
 <div class="actions"><button class="secondary" id="preview">试听本句</button><button class="play" id="play">▶ 播放全部</button></div>
 <p id="foot" class="foot">Nova · AI 预制音色 · 本机离线拼接</p>
 </main>
+<div id="exportBox" hidden role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+<div><b id="exportTitle">正在导出视频</b><p id="exportNote" role="status"></p>
+<progress id="exportBar" max="100" value="0"></progress><p></p>
+<button id="exportCancel">取消导出</button></div></div>
 <script src="voice-engine.js"></script><script src="editor.js"></script>
 </body></html>

@@ -47,7 +47,7 @@
     }catch{}
     if(!lines.length) lines=[
       defaults('normal','你好，今天也要开心呀！',.42,.38),
-      defaults('peppy','好呀，一起去晒太阳吧～',.60,.64,'cream')
+      defaults('peppy','好呀，一起去晒太阳吧～',.42,.38)
     ]
   }
   function pages(line){
@@ -125,8 +125,9 @@
   }
   $('add').onclick=()=>{
     stop()
-    const l=current()
-    lines.splice(++selected,0,{...l,text:'',x:1-l.x,y:1-l.y})
+    const {style,font,x,y}=lines[0]
+    const added={...current(),text:'',style,font,x,y}
+    lines.splice(++selected,0,added)
     refresh();text.focus()
   }
   function move(delta){
@@ -307,13 +308,17 @@
       job.src=src;job.gain=gain;tick()
     }catch(error){fail(job,error)}
   }
-  async function start(single){
-    if(session){const same=session.single===single;stop();if(same)return}
+  function sequence(single){
     const queue=[]
     lines.forEach((line,index)=>{
       if(single&&selected!==index)return
       for(const content of pages(line))queue.push({line,index,content})
     })
+    return queue
+  }
+  async function start(single){
+    if(session){const same=session.single===single;stop();if(same)return}
+    const queue=sequence(single)
     if(!queue.length){$('status').textContent='先输入一句台词';text.focus();return}
     const job=session={single,queue,index:0}
     stage.classList.add('playing')
@@ -330,5 +335,71 @@
   preview.onclick=()=>start(true)
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
   window.addEventListener('pagehide',()=>stop())
+  // Use identical pagination and voice timings for playback and offline encoding.
+  let exporting=false
+  function exportStatus(title,description,percent){
+    $('exportBox').hidden=false
+    $('exportTitle').textContent=title
+    $('exportNote').textContent=description
+    $('exportBar').hidden=!exporting
+    $('exportBar').value=percent
+    $('exportCancel').textContent=exporting?'取消导出':'完成'
+    document.querySelector('main').inert=true
+  }
+  function closeExport(){
+    $('exportBox').hidden=true
+    document.querySelector('main').inert=false
+  }
+  window.movieStatus=(kind,detail,percent)=>{
+    if(!exporting)return
+    if(kind==='progress')exportStatus('正在导出视频',detail,percent)
+    else{
+      exporting=false
+      if(kind==='cancel')closeExport()
+      else exportStatus(kind==='ok'?'视频已保存':'导出失败',detail,percent)
+    }
+  }
+  function pcm64(samples){
+    const pcm=new Int16Array(samples.length)
+    for(let i=0;i<samples.length;i++)pcm[i]=Math.round(clamp(samples[i],-1,1)*32767)
+    const bytes=new Uint8Array(pcm.buffer)
+    let str=''
+    for(let i=0;i<bytes.length;i+=8192)str+=String.fromCharCode(...bytes.subarray(i,i+8192))
+    return btoa(str)
+  }
+  $('exportCancel').onclick=()=>{
+    if(!exporting){closeExport();return}
+    window.BubbleMovie.cancel()
+    $('exportNote').textContent='正在取消…'
+  }
+  $('export').onclick=async()=>{
+    if(exporting)return
+    stop();text.blur()
+    const movie=window.BubbleMovie
+    if(!movie){exportStatus('请在安卓 App 内导出','当前网页仅支持预览。',0);return}
+    const queue=sequence(false)
+    if(!queue.length){exportStatus('没有可导出的台词','先给气泡输入文字。',0);return}
+    exporting=true
+    exportStatus('正在准备视频','正在生成离线配音…',0)
+    const photo=$('stagePhoto')
+    try{
+      const error=movie.begin(stage.clientWidth,stage.clientHeight,
+        photo.hidden?'':photo.src.split(',')[1],matchMedia('(prefers-reduced-motion: reduce)').matches)
+      if(error)throw Error(error)
+      for(let i=0;i<queue.length;i++){
+        await new Promise(resolve=>setTimeout(resolve,8))
+        if(!exporting)return
+        const {content,line}=queue[i]
+        const {samples,marks}=TalkVoice.render(content,line)
+        const status=movie.page(JSON.stringify({content,line,marks}),pcm64(samples))
+        if(status)throw Error(status)
+        exportStatus('正在准备视频','正在生成第 '+(i+1)+' / '+queue.length+' 段配音',Math.round(12*(i+1)/queue.length))
+      }
+      movie.finish()
+    }catch(error){
+      movie.cancel()
+      if(exporting)window.movieStatus('error',error.message||'无法生成音频',0)
+    }
+  }
   restore();refresh()
 })()

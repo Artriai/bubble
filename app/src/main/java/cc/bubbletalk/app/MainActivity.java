@@ -22,6 +22,7 @@ public class MainActivity extends Activity {
     private static final int PHOTO_REQUEST = 1001;
     private static final int BACKGROUND = 0xFFF8F6F1;
     private WebView web;
+    private MovieExport movie;
     private ValueCallback<Uri[]> pendingPhoto;
 
     @Override public void onCreate(Bundle state) {
@@ -53,7 +54,15 @@ public class MainActivity extends Activity {
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
         settings.setMediaPlaybackRequiresUserGesture(true);
-        web.setWebViewClient(new WebViewClient());
+        // Only the bundled top-level page may use the local export bridge.
+        web.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView v, android.webkit.WebResourceRequest request) {
+                return true;
+            }
+            @Override public boolean shouldOverrideUrlLoading(WebView v, String url) { return true; }
+        });
+        movie = new MovieExport(this, web);
+        web.addJavascriptInterface(movie, "BubbleMovie");
         web.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
                 if (pendingPhoto != null) pendingPhoto.onReceiveValue(null);
@@ -85,6 +94,10 @@ public class MainActivity extends Activity {
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == MovieExport.SAVE_REQUEST && movie != null) {
+            movie.saveDocument(resultCode == RESULT_OK && data != null ? data.getData() : null);
+            return;
+        }
         if (requestCode == PHOTO_REQUEST && pendingPhoto != null) {
             Uri uri = resultCode == RESULT_OK && data != null ? data.getData() : null;
             ValueCallback<Uri[]> callback = pendingPhoto;
@@ -97,6 +110,7 @@ public class MainActivity extends Activity {
     @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
     @Override protected void onDestroy() {
         if (pendingPhoto != null) { pendingPhoto.onReceiveValue(null); pendingPhoto = null; }
+        if (movie != null) movie.close();
         if (web != null) { web.destroy(); web = null; }
         super.onDestroy();
     }
