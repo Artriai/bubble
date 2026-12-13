@@ -1,0 +1,25 @@
+name: Publish the signed 1.4 package
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-14.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: BubbleTalk-Android-APK
+          run-id: 49123486934
+          github-token: ${{ github.token }}
+      - name: Verify and publish the already signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          echo '4c415aa20a0d4c1af802d4f46f166942cf0ffc5156bc251ce4d8e49925c4d6c6  BubbleTalk.apk' | sha256sum -c -
+          sha256sum -c BubbleTalk.apk.sha256
+          gh release create android-test-11 BubbleTalk.apk BubbleTalk.apk.sha256 --target "$GITHUB_SHA" --title "啵啵 v1.4 · Android 测试版 #11" --prerelease --notes "构建 #11，支持从 v1.3 覆盖升级。新增带声音的 MP4 导出，新气泡沿用第一条的样式、字号和位置。"
