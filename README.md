@@ -1,34 +1,52 @@
 # 啵啵 · Bubble Talk
 
-极简安卓气泡拟声原型：六种气泡、四种声音性格、逐字动画、音高和语速调节、自动分页及本地设置保存。采用 Android WebView + Web Audio，共振峰合成卡通短音节，不依赖 AI 服务、联网权限或外部音频素材。
+安卓照片气泡编辑器。把台词写进多个气泡，给每句选择声音、样式和位置，再按顺序播放。App 使用系统 WebView 和 Web Audio，不申请网络权限。Nova 是预先用 AI 生成的音库，输入的文字和照片只在本机处理。
 
-## 网页预览
+## 安装与升级
 
-直接用现代浏览器打开 app/src/main/assets/index.html 即可。声音由点击播放触发。该文件也是 Android 内置的 UI 和声音引擎，可用于独立的 ChatGPT Sites 部署。
+打开 [Releases](https://github.com/Artriai/bubble/releases)，从最新的 Android 测试版下载 `BubbleTalk.apk`。同一页提供 SHA-256 校验文件。
 
-## 下载 APK
+- v1.2 及更早的调试包使用临时证书。请先另存需要的内容，再卸载旧包，卸载会清除草稿。
+- 从 v1.3 的固定签名包开始，下载新版并直接覆盖安装。请勿混装自行编译的 debug 包。
+- 安装需要 Android 7.0 或更高版本，建议更新 Android System WebView。
 
-[GitHub Actions](https://github.com/Artriai/bubble/actions) > Build Android APK > 成功的运行 > Artifacts > BubbleTalk-Android-APK。下载 ZIP 并解压即可获得 BubbleTalk-debug.apk。下载 artifact 可能需要登录 GitHub。
+## 编辑对话
 
-工作流在每次推送 main 或手动运行时使用 JDK 17、Gradle 8.9 和 Android SDK 35 编译，验证 APK 签名后上传产物。该 APK 为调试签名测试版，后续安装可能需要先卸载旧版。正式发行需要固定签名密钥。
+选择照片后拖动气泡。点「＋ 添加气泡」创建下一句，每句分别保存台词、声音、音高、语速、字号、样式和位置。用左右箭头调整顺序，误删后可撤销一次。换行会在同一条设置下另起一泡，长句自动分页。
 
-## 本地编译
+「试听本句」只播放选中的台词。「播放全部」从第一条开始，自动跳过空台词，上一泡播放完才切到下一泡。点停止或切到后台会中止整段播放。
 
-安装 JDK 17、Gradle 8.9、Android SDK Platform 35 和 Build-Tools 34.0.0。Android Studio 打开仓库根目录，或者运行 gradle :app:assembleDebug。输出位于 app/build/outputs/apk/debug/app-debug.apk。
+| 性格 | 基频 | 字/秒 |
+| --- | ---: | ---: |
+| 普通 | 425 Hz | 10 |
+| 元气 | 520 Hz | 14 |
+| 暴躁 | 115 Hz | 10 |
+| 悠闲 | 440 Hz | 10 |
+| 高冷 | 470 Hz | 12 |
+| 运动派 | 220 Hz | 13 |
+| 自恋 | 330 Hz | 11 |
+| 大姐姐 | 300 Hz | 12 |
 
-界面与声音为原创实现，非 ChoCho 源码或素材。当前尚未进行安卓真机测试。
+## 离线声音
 
-## v1.2 声音更新
+基于 [moeru-ai/animalese-js](https://github.com/moeru-ai/animalese-js/tree/3ccf98d85309b5f4453c2bf8922155e97d409e2d) 的语言分析、音符调度和 PCM 渲染模块。使用上游 Nova 的日语和韩语采样，默认把中文拼音映射到近似假名。拟声按角色节奏播放，不逐字朗读普通话。
 
-- 默认「软萌」基频调整为 430 Hz。四种声音分别设置共振峰、起音、轻重和滑音，保留原来的音高与语速调节。
-- 本地合成有口型变化的短音节，在短句内衔接音高。问号上扬，感叹号加强收音，波浪号拖长。常用字有对应的口型组合，其他字按字符稳定分配。这是卡通拟声，不朗读真实读音。
-- 逐字动画和音节共用音频时钟。分批生成声音，停止播放时短暂淡出。
-- 在仓库根目录运行 `node --test tests/voice.test.cjs` 检查合成、节奏和播放控制。无需安装额外依赖。
+构建时 `tools/prepare.mjs` 拉取固定版本，使用 esbuild 打包引擎及音库。动物语项目和依赖的许可证随 APK 放在 `assets/voice-notices.txt`。不使用第三方编辑器的脚本、图片或导出录音。
 
-## v1.1 更新
+## 本地构建
 
-- 原生系统相册选择、图片本地缩放保存、气泡拖动和字号调节。
-- 白色立体气泡使用原创 SVG 渐变。
-- 默认拟声重新调整至约 600 Hz 的短音节，加入可变气声与较自然的音高变化。
-- 原生 FrameLayout 处理系统状态栏、导航栏、刘海和软键盘安全区域。
-- 照片与文字保存在本机，不需要网络权限。此版尚未真机验证，视频导出暂未实现。
+需要 Git、Node.js 24、npm、JDK 17、Gradle 8.9、Android SDK 35 和 Build Tools 34.0.0。首次准备依赖需要联网。在仓库根目录运行以下命令。
+
+```sh
+node tools/prepare.mjs
+node --test tests/voice.test.cjs
+gradle :app:assembleDebug
+```
+
+网页预览可在生成资源后打开 `app/src/main/assets/index.html`，保持整个 assets 目录不变。调试 APK 在 `app/build/outputs/apk/debug/`。
+
+## 发布维护
+
+main 分支的 Actions 工作流先编译无签名 release 包并测试，再在独立任务中使用仓库密钥 `BUBBLETALK_SIGNING_V1` 完成签名。签名任务不检出项目代码，且要求证书 SHA-256 为 `70c8b4ced20ed2cfc2b830ce5bb15b7cb04e5cf991d95834c3fe208fde09cfbb`。请勿将密钥、密码或密钥库提交到仓库。仓库密钥的格式为 PKCS12 口令、英文冒号和单行 Base64 编码的 PKCS12 文件，别名为 `bubble`。
+
+发布包的 versionCode 使用工作流运行序号加 100。更换工作流或迁移仓库时请保证新版本号更高并保留原签名。设备测试优先从上次成功构建取包，安装后再覆盖安装新版。若旧构建已过期则仅测试全新安装。设备启动检查通过后，工作流发布预发行版。
