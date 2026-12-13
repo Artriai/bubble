@@ -36,11 +36,6 @@ public class MainActivity extends Activity {
                 v.setPadding(safe.left, safe.top, safe.right, safe.bottom);
                 return WindowInsets.CONSUMED;
             });
-            WindowInsetsController controller = window.getInsetsController();
-            if (controller != null) {
-                int appearance = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-                controller.setSystemBarsAppearance(appearance, appearance);
-            }
         } else {
             window.setStatusBarColor(BACKGROUND);
             window.setNavigationBarColor(BACKGROUND);
@@ -77,6 +72,13 @@ public class MainActivity extends Activity {
         });
         root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         setContentView(root);
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController controller = window.getInsetsController();
+            if (controller != null) {
+                int appearance = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                controller.setSystemBarsAppearance(appearance, appearance);
+            }
+        }
         root.post(root::requestApplyInsets);
         web.loadUrl("file:///android_asset/index.html");
     }
