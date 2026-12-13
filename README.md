@@ -1,0 +1,19 @@
+# 啵啵 · Bubble Talk
+
+极简安卓气泡拟声原型：五种气泡、四种声音性格、逐字动画、音高和语速调节、自动分页及本地设置保存。采用 Android WebView + Web Audio，共振峰合成卡通短音节，不依赖 AI 服务、联网权限或外部音频素材。
+
+## 网页预览
+
+直接用现代浏览器打开 app/src/main/assets/index.html 即可。声音由点击播放触发。该文件也是 Android 内置的 UI 和声音引擎，可用于独立的 ChatGPT Sites 部署。
+
+## 下载 APK
+
+[GitHub Actions](https://github.com/Artriai/bubble/actions) > Build Android APK > 成功的运行 > Artifacts > BubbleTalk-Android-APK。下载 ZIP 并解压即可获得 BubbleTalk-debug.apk。下载 artifact 可能需要登录 GitHub。
+
+工作流在每次推送 main 或手动运行时使用 JDK 17、Gradle 8.9 和 Android SDK 35 编译，验证 APK 签名后上传产物。该 APK 为调试签名测试版，后续安装可能需要先卸载旧版。正式发行需要固定签名密钥。
+
+## 本地编译
+
+安装 JDK 17、Gradle 8.9、Android SDK Platform 35 和 Build-Tools 34.0.0。Android Studio 打开仓库根目录，或者运行 gradle :app:assembleDebug。输出位于 app/build/outputs/apk/debug/app-debug.apk。
+
+界面与声音为原创实现，非 ChoCho 源码或素材。当前尚未进行安卓真机测试。
