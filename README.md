@@ -17,3 +17,11 @@
 安装 JDK 17、Gradle 8.9、Android SDK Platform 35 和 Build-Tools 34.0.0。Android Studio 打开仓库根目录，或者运行 gradle :app:assembleDebug。输出位于 app/build/outputs/apk/debug/app-debug.apk。
 
 界面与声音为原创实现，非 ChoCho 源码或素材。当前尚未进行安卓真机测试。
+
+## v1.1 更新
+
+- 原生系统相册选择、图片本地缩放保存、气泡拖动和字号调节。
+- 白色立体气泡使用原创 SVG 渐变。
+- 默认拟声重新调整至约 600 Hz 的短音节，加入可变气声与较自然的音高变化。
+- 原生 FrameLayout 处理系统状态栏、导航栏、刘海和软键盘安全区域。
+- 照片与文字保存在本机，不需要网络权限。此版尚未真机验证，视频导出暂未实现。
