@@ -18,6 +18,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - uses: android-actions/setup-android@v3
       - name: Install Android SDK packages
         run: sdkmanager 'platforms;android-35' 'build-tools;34.0.0'
       - name: Build debug APK
@@ -32,3 +33,24 @@ jobs:
           path: BubbleTalk-debug.apk
           if-no-files-found: error
           retention-days: 30
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: BubbleTalk-Android-APK
+      - name: Publish installable test APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="android-debug-${GITHUB_SHA:0:12}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" BubbleTalk-debug.apk --clobber
+          else
+            gh release create "$tag" BubbleTalk-debug.apk --target "$GITHUB_SHA" --title "BubbleTalk Android test build" --notes "Debug-signed test APK; not a production release." --prerelease
+          fi
