@@ -9,7 +9,7 @@ main{padding-top:max(22px,env(safe-area-inset-top));padding-bottom:max(28px,env(
 .stage.has-photo{height:auto;aspect-ratio:var(--photo-ratio,1);background:#e5e2df;padding:0;touch-action:pan-y}
 .stage.has-photo .stage-label,.stage.has-photo .stage-status{display:none}
 .stage .bubble{z-index:1}
-.stage.has-photo .bubble{position:absolute;left:var(--bubble-x,25%);top:var(--bubble-y,22%);translate:-50% -50%;max-width:88%;min-width:58px;padding:12px 16px;font-size:var(--bubble-font,16px);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.has-photo .bubble{position:absolute;left:var(--bubble-x,25%);top:var(--bubble-y,22%);max-width:88%;min-width:58px;padding:12px 16px;font-size:var(--bubble-font,16px);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .stage.has-photo .bubble:active{cursor:grabbing}
 .bubble[data-style="puff"]{--bg:transparent;--border:transparent;--shadow:transparent;min-width:112px;min-height:90px;display:grid;place-items:center;padding:22px 23px 32px;border:0;box-shadow:none;background:transparent;color:#242321;font-weight:600;font-size:clamp(18px,5vw,25px)}
 .bubble[data-style="puff"]:after{display:none}
@@ -22,317 +22,53 @@ main{padding-top:max(22px,env(safe-area-inset-top));padding-bottom:max(28px,env(
 .photo-note{font-size:11px;color:var(--muted);flex:1;min-width:90px}
 .photo-tools .range-row{margin-top:4px}
 
+
+:root{--accent:#ffda65;--ink:#302737}
+main{padding:18px 16px 10px}header{margin-bottom:15px}.brand,.row,.controls,.chapter,.track,.tools{display:flex;align-items:center;gap:8px}
+.logo{width:41px;height:41px;border-radius:14px;background:#ffd351}
+h1{font-size:21px}.sub{margin-top:1px;font-size:11px}.mark{border:none;font-size:10px;letter-spacing:1.4px;background:none}
+.stage{height:218px;border-radius:22px;background:radial-gradient(#d8d1bf 1px,transparent 1.35px) 0 0/16px 16px,#efece3;isolation:isolate;padding:0}
+.stage-label,.stage-status{font-size:11px;background:#fffdf2d9;padding:5px 9px;border-radius:10px;letter-spacing:0;color:#695f50}
+.stage-label{top:10px;left:10px}.stage-status{right:10px;bottom:10px}
+.stage .bubble{position:absolute;left:var(--bubble-x,50%);top:var(--bubble-y,50%);transform:translate(-50%,-50%);max-width:88%;max-height:none;min-width:72px;font-size:var(--bubble-font);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;line-height:1.38}
+.stage:not(.has-photo) .bubble[data-style="puff"]{font-size:var(--bubble-font)}
+.bubble[data-style="puff"]{padding:20px 20px 29px}.stage.playing .bubble{pointer-events:none}
+.row,.chapter,.controls{justify-content:space-between}.track{overflow-x:auto;scrollbar-width:none;gap:7px;padding:2px 0}
+.track::-webkit-scrollbar{display:none}.track button{flex:none;text-align:left;display:grid;gap:3px;max-width:148px;min-width:98px;font-weight:500;font-size:12px;border:1px solid var(--line);padding:8px 12px;background:white;border-radius:14px}
+.track button[aria-pressed=true]{background:#fff6cf;border-color:#8b6c13}
+.track button[data-speaking=true]{box-shadow:inset 0 -3px #db9d19}
+.track small{font-size:10px;color:#72644b;font-weight:650}.track span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{gap:4px}.tools button,.mini-btn{background:none;padding:6px 8px;font-weight:600;font-size:12px;border-radius:9px;color:#685936}
+.tools button{border:1px solid var(--line);background:#fff;padding:6px 10px}
+button:disabled{opacity:.35;cursor:default}.add{background:#332a38;color:#fff;padding:8px 13px;border-radius:20px;font-size:12px;font-weight:650}
+.chapter{margin:16px 0 7px}.chapter b{font-size:14px}.controls{margin:9px 0 6px}.controls label{margin:0;font-size:12px}
+textarea{font-size:15px;height:66px;line-height:1.45;resize:none;padding:10px 13px}
+#voices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.voice-btn{padding:10px 0;font-weight:550;font-size:13px}
+.range-row output{font-variant-numeric:tabular-nums;min-width:65px;text-align:right;font-size:12px}.range-row input{min-width:0}
+.section{margin-top:13px}.section-title{margin-bottom:6px}.actions{position:sticky;bottom:0;z-index:3;display:flex;align-items:stretch;gap:10px;margin-top:9px;background:linear-gradient(#f8f6f100,#f8f6f1 14px);padding:16px 0 9px}
+.play,.secondary{font-size:14px;padding:13px 10px;box-shadow:none}.play{background:#ffd658}.secondary{width:32%;border-radius:15px}
+.foot{margin:6px 0 15px;font-size:11px}.photo-note{font-size:11px}.photo-tools{display:block}.photo-tools[hidden]{display:none}
+#undo{color:#95540b}#undo[hidden]{display:none}#progress{font-size:11px;color:#805823;font-variant-numeric:tabular-nums}
+#styles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.style-btn{padding:6px 0}.mini{width:25px;height:17px}
+@media(max-width:355px){.tools button{padding:5px 7px}main{padding-inline:10px}.photo-note{font-size:10px}.hint{font-size:10px}}
 </style></head><body><main>
-<header><div><h1>啵啵<span style="color:#c3a249">.</span></h1><div class="sub">让文字变得有声音</div></div><div class="mark">BUBBLE TALK</div></header>
-<section class="stage" id="stage" aria-label="气泡预览"><img class="stage-photo" id="stagePhoto" alt="" hidden><span class="stage-label">气泡预览</span><div class="bubble" id="bubble" data-style="classic">今天也要开心呀！</div><span class="stage-status" id="status" role="status">准备好啦</span></section>
-<div class="photo-toolbar"><button type="button" class="photo-btn" id="choosePhoto">＋ 添加图片</button><button type="button" class="photo-btn" id="removePhoto" disabled>移除图片</button><span class="photo-note" id="photoNote">从相册选择一张照片</span><input type="file" id="photoInput" accept="image/*" hidden></div><div class="photo-tools" id="photoTools" hidden><div class="range-row"><label for="bubbleFont" style="margin:0;font-size:12px;font-weight:400">气泡字号</label><input type="range" id="bubbleFont" min="10" max="28" value="16"><output id="fontVal">16</output></div></div>
-<section class="section"><label for="dialogue">想说的话 <span class="counter" id="count">8 / 120</span></label><textarea id="dialogue" maxlength="120" placeholder="输入一句想说的话…">今天也要开心呀！</textarea></section>
+<header><div class="brand"><svg class="logo" viewBox="10 10 88 88" aria-hidden="true"><path d="M23 51C23 21 85 21 85 51Q85 74 55 74L37 82V71Q23 65 23 51Z" fill="#fffbed" stroke="#39263b" stroke-width="4" stroke-linejoin="round"/><path d="M41 46v4m26-4v4M48 54q6 10 12 0" fill="none" stroke="#39263b" stroke-width="5" stroke-linecap="round"/></svg><div><h1>啵啵</h1><div class="sub">让照片开口说话</div></div></div><div class="mark">BUBBLE TALK</div></header>
+<section class="stage" id="stage" aria-label="气泡预览"><img class="stage-photo" id="stagePhoto" alt="" hidden><span class="stage-label">拖动气泡调整位置</span><div class="bubble" id="bubble" data-style="puff"></div><span class="stage-status" id="status">准备好啦</span></section>
+<div class="photo-toolbar"><button type="button" class="photo-btn" id="choosePhoto">＋ 添加图片</button><button type="button" class="photo-btn" id="removePhoto" disabled>移除图片</button><span class="photo-note" id="photoNote">从相册选择一张照片</span><input type="file" id="photoInput" accept="image/*" hidden></div><div class="photo-tools" id="photoTools"><div class="range-row"><label for="bubbleFont" style="margin:0;font-size:12px;font-weight:400">气泡字号</label><input type="range" id="bubbleFont" min="10" max="28" value="16"><output id="fontVal">16</output></div></div>
+
+<div class="chapter"><b>气泡对话</b><span id="progress" role="status"></span><button class="add" id="add">＋ 添加气泡</button></div>
+<div class="track" id="track" aria-label="气泡顺序"></div>
+<div class="controls"><label for="dialogue"><span id="number">第 1 句</span> <span id="count" class="counter"></span></label>
+<div class="tools"><button id="undo" hidden>撤销删除</button><button id="left" aria-label="气泡前移">←</button><button id="right" aria-label="气泡后移">→</button><button id="delete">删除</button></div></div>
+<textarea id="dialogue" maxlength="120" placeholder="输入台词，换行切换到下一气泡"></textarea>
+<section class="section"><div class="section-title">说话声音<button class="mini-btn" id="reset">重置音高和语速</button></div>
+<div class="choices" id="voices"></div>
+<div class="range-row"><label for="pitch" style="margin:0">音高</label><input id="pitch" type="range" min="100" max="600" step="5"><output id="pitchVal" for="pitch"></output></div>
+<div class="range-row"><label for="speed" style="margin:0">语速</label><input id="speed" type="range" min="6" max="24" step="1"><output id="speedVal" for="speed"></output></div></section>
 <section class="section"><div class="section-title">气泡样式</div><div class="choices" id="styles"><button class="style-btn" data-style="puff" aria-pressed="true"><span class="mini" style="--b:#fafafa;--c:#b2b5ba;border-radius:50%;box-shadow:inset -3px -3px 5px #c9ccd1"></span>立体</button><button class="style-btn" data-style="classic" aria-pressed="false"><span class="mini" style="--b:#fffdf7;--c:#302d29"></span>经典</button><button class="style-btn" data-style="cream" aria-pressed="false"><span class="mini" style="--b:#fff0a4;--c:#a57d32"></span>奶油</button><button class="style-btn" data-style="pink" aria-pressed="false"><span class="mini" style="--b:#ffdee5;--c:#c27891"></span>软糖</button><button class="style-btn" data-style="glass" aria-pressed="false"><span class="mini" style="--b:#e9f2ff;--c:#93a9c5"></span>玻璃</button><button class="style-btn" data-style="pixel" aria-pressed="false"><span class="mini" style="--b:#292b30;--c:#141519;border-radius:2px"></span>像素</button></div></section>
-<section class="section"><div class="section-title">说话声音 <span class="hint">卡通拟声 · 非真人朗读</span></div><div class="choices" id="voices"><button class="voice-btn" data-voice="cute" aria-pressed="true">软萌</button><button class="voice-btn" data-voice="energetic" aria-pressed="false">元气</button><button class="voice-btn" data-voice="grumpy" aria-pressed="false">暴躁</button><button class="voice-btn" data-voice="shy" aria-pressed="false">委屈</button></div><div class="range-row"><label for="speed" style="margin:0;font-size:12px;font-weight:400">语速</label><input id="speed" type="range" min="0.5" max="1.6" step="0.1" value="1"><output id="speedVal" for="speed">1.0×</output></div><div class="range-row"><label for="pitch" style="margin:0;font-size:12px;font-weight:400">音高</label><input id="pitch" type="range" min="-6" max="6" step="1" value="0"><output id="pitchVal" for="pitch">0</output></div></section>
-<div class="actions"><button class="play" id="play">▶ 播放气泡</button><button class="secondary" id="reset" aria-label="恢复默认" title="恢复默认">↺</button></div><p class="foot" id="foot">声音和文字同步 · 全程本地生成</p>
+
+<div class="actions"><button class="secondary" id="preview">试听本句</button><button class="play" id="play">▶ 播放全部</button></div>
+<p id="foot" class="foot">Nova · AI 预制音色 · 本机离线拼接</p>
 </main>
-<script id="voice-engine">
-// A small offline voice. Mouth shapes are stylized gestures, not a pronunciation dictionary.
-const TalkVoice = (() => {
-  const rate = 24000, tau = Math.PI*2;
-  const voices = {
-    cute:      {f:430, step:.109, range:1,    size:1,    air:1,    attack:.25, level:.94, shape:0},
-    energetic: {f:490, step:.091, range:1.32, size:1.09, air:.85,  attack:.17, level:1,   shape:1},
-    grumpy:    {f:322, step:.100, range:1.15, size:.82,  air:.63,  attack:.14, level:1,   shape:2},
-    shy:       {f:396, step:.132, range:.76,  size:.96,  air:1.40, attack:.32, level:.79, shape:3}
-  };
-  const vowels = {
-    i:[490,2950,3650], a:[1010,1770,2850], o:[710,1160,3010],
-    u:[495,1080,2670], e:[745,2250,3370], n:[460,1510,2460], y:[505,2120,3240]
-  };
-  const gestures = {
-    ni:'你尼呢泥咪米迷明喵', ao:'好要猫抱到早宝跑小笑叫',
-    yi:'今亲一比起气喜嘻七鸡请', en:'天真很认们恩嗯人神笨等',
-    ie:'也耶夜别谢些姐接诶', ae:'开爱来在还太快乖再嗨拜哎',
-    in:'心新信听铃音醒星想叮行', ia:'呀鸭家加下霞啦丫',
-    ua:'花哇话瓜画怕吧', ou:'走口手有又狗哦后豆都头楼',
-    uo:'我说多啵做过咯错火果', ui:'会回谁对水最睡喂嘿',
-    na:'那哪嘛妈拿满奶晚安暖慢', oo:'喔噢窝咚咕噗',
-    aa:'哈啊大他她它打发炸', un:'风梦中总用懂云春',
-    nu:'呜努路不哭兔住出猪呼', ei:'美没飞每给黑',
-    ii:'是里吃只时知事', ee:'的得饿这着个可了么乐'
-  };
-  const mouths = new Map();
-  for(const pair of Object.keys(gestures)){
-    for(const ch of gestures[pair]) mouths.set(ch,pair);
-  }
-  const fallback = ['ia','ou','ae','in','uo','en','ni','ao','yi','ie','na','ui','oo','ei'];
-  const silent = /^[\s，。！？、；：,.!?;:…—~～「」『』“”‘’（）()《》【】"'\-]+$/u;
-  const hash = s => {
-    let h=2166136261;
-    for(const ch of s) h=Math.imul(h^ch.codePointAt(0),16777619);
-    h^=h>>>16; h=Math.imul(h,0x7feb352d); return (h^(h>>>15))>>>0;
-  };
-  const smooth = v => {v=Math.min(1,Math.max(0,v));return v*v*(3-2*v)};
-  function timeline(pages,p,speed,semi){
-    const frames=[],events=[],base=p.f*2**(semi/12);
-    let t=.23, previous=null;
-    for(let j=0;j<pages.length;j++){
-      const a=pages[j];
-      for(let i=0;i<a.length;){
-        if(silent.test(a[i])){
-          // A punctuation cluster is one pause, even for long strings of dots.
-          const begin=i;
-          while(i<a.length && silent.test(a[i])) i++;
-          const marks=a.slice(begin,i).join('');
-          const pause=(/[。！？.!?…]/.test(marks) ? .245:/[，、；：,;:—~～]/.test(marks) ? .17:.055)/speed;
-          for(let k=begin;k<i;k++) frames.push({t:t+pause*(k-begin)/(i-begin),j,i:k});
-          t+=pause; previous=null;
-          continue;
-        }
-        let end=i+1;
-        while(end<a.length && !silent.test(a[end])) end++;
-        let after=end;
-        while(after<a.length && silent.test(a[after])) after++;
-        const marks=a.slice(end,after).join('');
-        const question=/[?？]/.test(marks), excited=/[!！]/.test(marks), drawn=/[~～…]/.test(marks);
-        const length=end-i;
-        for(let k=0;i<end;i++,k++){
-          const ch=a[i], last=i===end-1, repeat=k>0 && ch===a[i-1];
-          const h=hash(ch+':'+k), jitter=((h&255)/255-.5);
-          const pair=mouths.get(ch)||fallback[hash(ch)%fallback.length];
-          const accent=repeat?(k%2 ? .70:1):[.91,1,.80,.96][k%4];
-          const arc=Math.sin(Math.PI*k/Math.max(1,length-1));
-          const lift=last?(question ? .075:excited ? .042:marks&&/[，、,]/.test(marks) ? .018:-.048):0;
-          const f=base*(1+p.range*(.056*arc+.088*jitter+.029*(k%2?1:-1)+lift));
-          let glide=k%2?-.093:.066;
-          if(last) glide=question ? .195:drawn ? .065:excited?-.165:-.115;
-          if(p.shape===2 && !last) glide-=.085;
-          const airy=/[好哈喝嘿呼呵嘻笑是想喜欢说谁去吃吹气今心]/u.test(ch);
-          const air=p.air*(airy ? .27:.04)*(.82+((h>>>8)&15)/40);
-          const step=p.step*(1+((h>>>16)%15-7)/100+(accent-.9)*.27)/speed;
-          const stretch=drawn?1.68:question||excited?1.29:1.08;
-          const d=step*(last?stretch:repeat ? .85:k%3===1?1.045:.96);
-          const ev={t,d,h,pair,f,air,glide:glide*p.range,level:accent*p.level,link:0};
-          // Ease out of the preceding vowel toward the next pitch within a phrase.
-          if(previous) previous.link=Math.max(-.13,Math.min(.13,f/previous.f-1));
-          frames.push({t,j,i}); events.push(ev);
-          previous=ev;
-          t+=last?Math.max(d,step):step;
-        }
-      }
-      previous=null;
-      if(j<pages.length-1) t+=.52;
-    }
-    return {frames,events,end:t+.54};
-  }
-
-  // Interpolate a normalized harmonic spectrum every millisecond. This keeps
-  // the moving formants independent of pitch without per-sample filter design.
-  const bands=[235,330,390], strength=[.96,.63,.26];
-  const table=new Float32Array(4096);
-  for(let i=0;i<table.length;i++) table[i]=Math.sin(tau*i/table.length);
-  const rolloff=Array.from({length:16},(_,k)=>k**.37);
-  const offsets=Array.from({length:16},(_,k)=>Math.round(.47*k*k*4096/tau));
-  function render(ev,p,out){
-    const a=vowels[ev.pair[0]], b=vowels[ev.pair[1]];
-    const count=Math.min(15,Math.floor(6500/ev.f));
-    const weights=new Float32Array(count+1), target=new Float32Array(count+1);
-    function spectrum(u,w){
-      const mix=smooth((u-.17)/.68);
-      let power=0;
-      for(let k=1;k<=count;k++){
-        let gain=.042/k;
-        for(let m=0;m<3;m++){
-          const center=(a[m]+(b[m]-a[m])*mix)*p.size;
-          const delta=(k*ev.f-center)/bands[m];
-          gain+=strength[m]*Math.exp(-.5*delta*delta);
-        }
-        gain/=rolloff[k];
-        if(k===1) gain=.61+.39*gain;
-        w[k]=gain;
-        power+=gain*gain;
-      }
-      const norm=1/Math.sqrt(power);
-      for(let k=1;k<=count;k++) w[k]*=norm;
-    }
-    // Compute smooth pitch and volume curves at the same control rate as the
-    // formants. Only the oscillator and the seeded breath need sample-rate work.
-    let pitch=0, volume=0, air=0;
-    function controls(u){
-      const bend=ev.glide*(smooth((u-.28)/.72)-.27)+ev.link*.48*smooth((u-.61)/.39);
-      const dip=p.shape===3?-.055*Math.sin(Math.PI*u):0;
-      pitch=1+.022*Math.sin(u*4.4)+bend+dip-.078*Math.exp(-12*u);
-      volume=smooth(u/p.attack)*smooth((1-u)/.41)*(.87+.13*Math.sin(Math.PI*u));
-      air=ev.air*2.2*smooth(u/.09)*Math.exp(-8*u)*smooth((1-u)/.25);
-    }
-    spectrum(0,weights);
-    controls(0);
-    let phase=0, seed=ev.h, lo=0, hi=0, power=0, peak=0;
-    const n=out.length, block=24, increment=ev.f*4096/rate;
-    for(let start=0;start<n;start+=block){
-      const stop=Math.min(n,start+block), u=Math.min(1,stop/(n-1));
-      const lastPitch=pitch, lastVolume=volume, lastAir=air;
-      controls(u);
-      spectrum(u,target);
-      const span=Math.max(1,Math.min(n-1,stop)-start);
-      for(let i=start;i<stop;i++){
-        const blend=(i-start)/span;
-        seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-        const noise=seed/2147483648-1;
-        lo+=.25*(noise-lo); hi+=.72*(noise-hi);
-        phase+=increment*(lastPitch+(pitch-lastPitch)*blend+.003*noise);
-        if(phase>=4096) phase-=4096;
-        let y=0;
-        for(let k=1;k<=count;k++){
-          const gain=weights[k]+(target[k]-weights[k])*blend;
-          y+=gain*table[(phase*k+offsets[k])&4095];
-        }
-        const env=lastVolume+(volume-lastVolume)*blend;
-        const breath=(lastAir+(air-lastAir)*blend)*(hi-lo);
-        out[i]=env*y+breath;
-        peak=Math.max(peak,Math.abs(out[i])); power+=out[i]*out[i];
-      }
-      weights.set(target);
-    }
-    const scale=ev.level*Math.min(.26/Math.sqrt(power/n),.89/peak);
-    for(let i=0;i<n;i++) out[i]*=scale;
-  }
-  return {rate,voices,timeline,render};
-})();
-</script>
-<script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id), bubble=$('bubble'), text=$('dialogue'), play=$('play'), status=$('status'), speed=$('speed'), pitch=$('pitch');
-const voices=TalkVoice.voices;
-let voice='cute', style='puff', ctx=null, master=null, timer=0, seq=0, run=null;
-let photoData='', photoRatio=1, bubbleX=.25, bubbleY=.22, drag=null, photoGeneration=0;
-const stage=$('stage'), photo=$('stagePhoto'), font=$('bubbleFont');
-const chars=s=>typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter('zh',{granularity:'grapheme'}).segment(s),x=>x.segment):Array.from(s);
-function page(s){const a=chars(s), pages=[];let buf=[];let units=0;for(const ch of a){const n=/^[\x00-\xff]$/.test(ch)?0.55:1;if(buf.length&&(units+n>24||ch==='\n')){pages.push(buf);buf=[];units=0}if(ch!=='\n'){buf.push(ch);units+=n}}if(buf.length)pages.push(buf);return pages}
-function preview(){const p=page(text.value.trim());bubble.textContent=p.length?p[0].join(''):'说点什么…';bubble.style.transform='';bubble.style.opacity='1';bubble.dataset.style=style;const c=chars(text.value).length;$('count').textContent=c+' / 120';requestAnimationFrame(constrainBubble)}
-function save(){try{localStorage.setItem('bubbleTalk',JSON.stringify({text:text.value,voice,style,speed:speed.value,pitch:pitch.value,bubbleX,bubbleY,font:font.value}))}catch(e){}}
-function load(){try{const v=JSON.parse(localStorage.getItem('bubbleTalk')||'null');if(v){if(typeof v.text==='string')text.value=v.text.slice(0,120);if(voices[v.voice])voice=v.voice;if(['puff','classic','cream','pink','glass','pixel'].includes(v.style))style=v.style;if(Number(v.speed)>=.5&&Number(v.speed)<=1.6)speed.value=v.speed;if(Number(v.pitch)>=-6&&Number(v.pitch)<=6)pitch.value=v.pitch;if(Number.isFinite(v.bubbleX))bubbleX=Math.max(0,Math.min(1,v.bubbleX));if(Number.isFinite(v.bubbleY))bubbleY=Math.max(0,Math.min(1,v.bubbleY));if(Number(v.font)>=10&&Number(v.font)<=28)font.value=v.font}}catch(e){}}
-
-function placeBubble(){stage.style.setProperty('--bubble-x',(bubbleX*100)+'%');stage.style.setProperty('--bubble-y',(bubbleY*100)+'%');stage.style.setProperty('--bubble-font',font.value+'px');$('fontVal').textContent=font.value}
-function constrainBubble(){if(!photoData)return;const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;const mx=Math.min(.5,(bubble.offsetWidth/2+5)/w),my=Math.min(.5,(bubble.offsetHeight/2+9)/h);bubbleX=Math.max(mx,Math.min(1-mx,bubbleX));bubbleY=Math.max(my,Math.min(1-my,bubbleY));placeBubble()}
-function applyPhoto(data,ratio){photoData=data;photoRatio=ratio||1;photo.hidden=!data;stage.classList.toggle('has-photo',!!data);$('removePhoto').disabled=!data;$('photoTools').hidden=!data;$('photoNote').textContent=data?'拖动气泡调整位置':'从相册选择一张照片';if(data){stage.style.setProperty('--photo-ratio',String(Math.max(.58,Math.min(2.35,photoRatio))));photo.src=data}else{photo.removeAttribute('src')}placeBubble();requestAnimationFrame(constrainBubble)}
-function persistPhoto(){try{if(photoData)localStorage.setItem('bubbleTalkPhoto',JSON.stringify({data:photoData,ratio:photoRatio}));else localStorage.removeItem('bubbleTalkPhoto')}catch(e){$('photoNote').textContent='图片仅保留在本次打开期间'}}
-function loadPhoto(){try{const v=JSON.parse(localStorage.getItem('bubbleTalkPhoto')||'null');if(v&&typeof v.data==='string'&&v.data.startsWith('data:image/'))applyPhoto(v.data,v.ratio)}catch(e){}}
-$('choosePhoto').addEventListener('click',()=>{$('photoInput').click()});
-$('photoInput').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;const token=++photoGeneration;const url=URL.createObjectURL(file);try{const img=new Image();await new Promise((ok,bad)=>{img.onload=ok;img.onerror=bad;img.src=url});if(token!==photoGeneration)return;const w=img.naturalWidth,h=img.naturalHeight;if(!w||!h)throw Error('Invalid image');const scale=Math.min(1,1440/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);stop();bubbleX=.25;bubbleY=.22;style='puff';applyPhoto(c.toDataURL('image/jpeg',.84),w/h);update();persistPhoto();save()}catch(err){if(token===photoGeneration)$('photoNote').textContent='无法打开图片，请尝试 JPG 或 PNG'}finally{URL.revokeObjectURL(url)}});
-$('removePhoto').addEventListener('click',()=>{photoGeneration++;stop();applyPhoto('',1);persistPhoto();save()});
-font.addEventListener('input',()=>{placeBubble();constrainBubble();save()});
-bubble.addEventListener('pointerdown',e=>{if(!photoData||!e.isPrimary)return;const r=stage.getBoundingClientRect();drag={id:e.pointerId,dx:e.clientX-r.left-bubbleX*r.width,dy:e.clientY-r.top-bubbleY*r.height};bubble.setPointerCapture(e.pointerId);e.preventDefault()});
-bubble.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const r=stage.getBoundingClientRect();bubbleX=(e.clientX-r.left-drag.dx)/r.width;bubbleY=(e.clientY-r.top-drag.dy)/r.height;constrainBubble();e.preventDefault()});
-function finishDrag(e){if(drag&&e.pointerId===drag.id){drag=null;save()}}
-bubble.addEventListener('pointerup',finishDrag);bubble.addEventListener('pointercancel',finishDrag);bubble.addEventListener('lostpointercapture',finishDrag);
-window.addEventListener('resize',()=>requestAnimationFrame(constrainBubble));
-
-function update(){for(const b of $('styles').children)b.setAttribute('aria-pressed',String(b.dataset.style===style));for(const b of $('voices').children)b.setAttribute('aria-pressed',String(b.dataset.voice===voice));$('speedVal').textContent=Number(speed.value).toFixed(1)+'×';$('pitchVal').textContent=(Number(pitch.value)>0?'+':'')+pitch.value;preview();placeBubble()}
-function stop(restore=true){
-  seq++;
-  cancelAnimationFrame(timer);
-  if(run){
-    const old=run, now=ctx.currentTime;
-    clearTimeout(old.timer);
-    old.bus.gain.setValueAtTime(1,now);
-    old.bus.gain.linearRampToValueAtTime(0,now+.012);
-    for(const n of old.nodes) n.stop(now+.013);
-    setTimeout(()=>old.bus.disconnect(),30);
-    run=null;
-  }
-  play.textContent='▶ 播放气泡';
-  status.textContent='准备好啦';
-  if(restore) preview(); else bubble.style.transform='';
-}
-async function audio(){
-  if(!ctx || ctx.state==='closed'){
-    const AC=window.AudioContext||window.webkitAudioContext;
-    if(!AC) throw Error('音频接口不可用');
-    ctx=new AC();
-    master=ctx.createGain();
-    master.gain.value=.88;
-    master.connect(ctx.destination);
-  }
-  await ctx.resume();
-  if(ctx.state!=='running') throw Error('声音未启用');
-}
-function audioError(error){
-  console.error(error);
-  stop();
-  status.textContent='声音播放失败';
-  $('foot').textContent='请确认浏览器或系统 WebView 支持 Web Audio，并开启媒体音量。';
-  $('foot').classList.add('error');
-}
-async function start(){
-  if(run){stop();return}
-  const s=text.value.trim();
-  if(!s){text.focus();status.textContent='先输入文字';return}
-  const token=++seq;
-  try{
-    await audio();
-    if(token!==seq) return;
-    const p=voices[voice], pages=page(s);
-    const tl=TalkVoice.timeline(pages,p,Number(speed.value),Number(pitch.value));
-    const bus=ctx.createGain(), nodes=new Set(), origin=ctx.currentTime+.035;
-    bus.connect(master);
-    run={bus,nodes,timer:0};
-    let next=0, at=-1;
-    // Schedule short batches on the audio clock so long texts do not block the first frame.
-    function queue(){
-      if(token!==seq || !run) return;
-      try{
-        const horizon=ctx.currentTime-origin+.60;
-        while(next<tl.events.length && tl.events[next].t<=horizon){
-          const ev=tl.events[next++], rate=TalkVoice.rate;
-          const buf=ctx.createBuffer(1,Math.ceil(ev.d*rate),rate);
-          TalkVoice.render(ev,p,buf.getChannelData(0));
-          const src=ctx.createBufferSource();
-          src.buffer=buf; src.connect(bus);
-          src.onended=()=>{nodes.delete(src);src.disconnect()};
-          const when=origin+ev.t, late=Math.max(0,ctx.currentTime-when);
-          if(late>=ev.d){src.disconnect();continue}
-          src.start(when,late);
-          nodes.add(src);
-          if(next<tl.events.length && tl.events[next].t<=horizon){
-            run.timer=setTimeout(queue,0);
-            return;
-          }
-        }
-        if(next<tl.events.length) run.timer=setTimeout(queue,120);
-      }catch(error){audioError(error)}
-    }
-    queue();
-    if(token!==seq) return;
-    play.textContent='■ 停止播放';
-    status.textContent='正在说话…';
-    $('foot').textContent='声音和文字同步 · 全程本地生成';
-    $('foot').classList.remove('error');
-    bubble.textContent='';
-    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function frame(){
-      if(token!==seq || !run) return;
-      const now=ctx.currentTime-origin, before=at;
-      while(at+1<tl.frames.length && tl.frames[at+1].t<=now) at++;
-      if(at>=0){
-        const f=tl.frames[at];
-        if(before!==at){
-          bubble.textContent=pages[f.j].slice(0,f.i+1).join('');
-          status.textContent=(pages.length>1?`${f.j+1}/${pages.length} · `:'')+'正在说话…';
-        }
-        if(!reduced){
-          const elapsed=now-f.t, pulse=Math.exp(-elapsed*22);
-          const w=p.shape===2?4.3:p.shape===1?2.5:1.4;
-          const x=Math.sin(elapsed*67)*pulse*w;
-          bubble.style.transform=`translateX(${x}px) scale(${1+pulse*.047},${1+pulse*.055})`;
-        }
-      }else if(!reduced){
-        const z=Math.max(0,now);
-        const sc=1-Math.exp(-z*14)*.38+.08*Math.sin(z*22)*Math.exp(-z*7);
-        bubble.style.transform=`scale(${sc})`;
-      }
-      if(now>=tl.end){stop(false);status.textContent='说完啦';return}
-      timer=requestAnimationFrame(frame);
-    }
-    timer=requestAnimationFrame(frame);
-  }catch(error){if(token===seq) audioError(error)}
-}
-$('styles').addEventListener('click',e=>{const b=e.target.closest('button[data-style]');if(!b)return;stop();style=b.dataset.style;update();save()});$('voices').addEventListener('click',e=>{const b=e.target.closest('button[data-voice]');if(!b)return;stop();voice=b.dataset.voice;update();save()});text.addEventListener('input',()=>{stop();preview();save()});for(const r of [speed,pitch])r.addEventListener('input',()=>{stop();update();save()});play.addEventListener('click',start);$('reset').addEventListener('click',()=>{stop();voice='cute';style='puff';speed.value='1';pitch.value='0';font.value='16';bubbleX=.25;bubbleY=.22;text.value='今天也要开心呀！';update();save()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});load();loadPhoto();update();
-})();
-</script></body></html>
+<script src="voice-engine.js"></script><script src="editor.js"></script>
+</body></html>

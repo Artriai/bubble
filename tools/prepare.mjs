@@ -40,7 +40,7 @@ await build({
   // Keep the polyfills local to the bundle and leave WebView's prototypes unchanged.
   plugins:[{name:'webview',setup(ctx) {
     ctx.onLoad({filter:/\.ts$/}, ({path})=>({
-      loader:'ts',contents:readFileSync(path,'utf8').replaceAll('.toSorted(','.slice().sort(')
+      loader:'ts',contents:readFileSync(path,'utf8').replaceAll('.toSorted(','.slice().sort(').replaceAll('.at(-1)', '.slice(-1)[0]')
     }))
   }}]
 })

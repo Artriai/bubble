@@ -31,6 +31,16 @@ jobs:
         run: gradle --no-daemon :app:assembleRelease -PbubbleVersionCode=$((100 + GITHUB_RUN_NUMBER))
       - name: Test audio
         run: node --test tests/voice.test.cjs
+      - name: Test offline editing and real Web Audio
+        run: |
+          npm install --prefix .voice --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+          node tests/editor.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor-preview
+          path: editor.png
+          retention-days: 3
       - uses: actions/upload-artifact@v4
         with:
           name: unsigned
@@ -73,3 +83,54 @@ jobs:
             BubbleTalk.apk.sha256
           retention-days: 30
           if-no-files-found: error
+  device:
+    needs: sign
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: BubbleTalk-Android-APK
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+          log-accepted-android-sdk-licenses: 'false'
+      - name: Find previous signed package for upgrade test
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh run list --workflow android.yml --branch main --status success --limit 20 --json number,databaseId --jq "[.[] | select(.number >= 7 and .number < $GITHUB_RUN_NUMBER)][0].databaseId // empty")
+          if [ -n "$last" ]; then
+            gh run download "$last" -n BubbleTalk-Android-APK -D previous || echo 'Previous artifact unavailable, testing fresh installation.'
+          fi
+      - name: Install and launch in Android 14
+        run: bash tests/android.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Android-preview
+          path: android.png
+          retention-days: 3
+  publish:
+    needs: device
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: BubbleTalk-Android-APK
+      - name: Release verified test APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum -c BubbleTalk.apk.sha256
+          tag="android-test-$GITHUB_RUN_NUMBER"
+          gh release create "$tag" BubbleTalk.apk BubbleTalk.apk.sha256 --target "$GITHUB_SHA" --title "啵啵 · Android 测试版 #$GITHUB_RUN_NUMBER" --prerelease --notes "固定签名测试包。自 v1.3 起支持覆盖升级。Nova 离线拟声，支持八种声音和多句气泡。"
