@@ -33,6 +33,7 @@ jobs:
         run: node --test tests/voice.test.cjs
       - name: Test offline editing and real Web Audio
         run: |
+          sudo apt-get install -y fonts-noto-cjk || echo "Using default test fonts"
           npm install --prefix .voice --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
           node tests/editor.cjs
       - uses: actions/upload-artifact@v4
@@ -97,10 +98,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: BubbleTalk-Android-APK
-      - uses: android-actions/setup-android@v3
-        with:
-          packages: 'platform-tools'
-          log-accepted-android-sdk-licenses: 'false'
+      - name: Give only the runner access to hardware acceleration
+        run: sudo chown "$USER" /dev/kvm
       - name: Find previous signed package for upgrade test
         env:
           GH_TOKEN: ${{ github.token }}
@@ -110,7 +109,15 @@ jobs:
             gh run download "$last" -n BubbleTalk-Android-APK -D previous || echo 'Previous artifact unavailable, testing fresh installation.'
           fi
       - name: Install and launch in Android 14
-        run: bash tests/android.sh
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim -camera-back none
+          emulator-boot-timeout: 180
+          script: bash tests/android.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
