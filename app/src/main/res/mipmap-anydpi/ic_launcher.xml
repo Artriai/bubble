@@ -1,0 +1,4 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="rectangle"><solid android:color="@color/launcher_yellow"/><corners android:radius="12dp"/><size android:width="48dp" android:height="48dp"/></shape></item>
+    <item android:drawable="@drawable/bubble_face" android:width="59dp" android:height="59dp" android:gravity="center"/>
+</layer-list>

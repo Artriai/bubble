@@ -6,11 +6,20 @@ android {
         applicationId 'cc.bubbletalk.app'
         minSdk 24
         targetSdk 35
-        versionCode 3
-        versionName '1.2'
+        versionCode = (project.findProperty('bubbleVersionCode') ?: '4').toInteger()
+        versionName '1.3'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
 }
+
+// The release key lives only in the signing job. Gradle receives no credentials.
+tasks.register('prepareOfflineVoice', Exec) {
+    workingDir rootDir
+    commandLine 'node', 'tools/prepare.mjs'
+    inputs.files(rootProject.file('tools/prepare.mjs'), rootProject.file('tools/voice.js'))
+    outputs.files('src/main/assets/voice-engine.js', 'src/main/assets/voice-notices.txt')
+}
+preBuild.dependsOn prepareOfflineVoice

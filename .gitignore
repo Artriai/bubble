@@ -7,3 +7,8 @@ local.properties
 *.keystore
 _site/
 *.apk
+*.p12
+*.pem
+.voice/
+app/src/main/assets/voice-engine.js
+app/src/main/assets/voice-notices.txt
